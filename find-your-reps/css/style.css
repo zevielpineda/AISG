@@ -1,0 +1,94 @@
+/* A political atlas: four flat tints, pale water, engraved boundary lines. The tints
+   deliberately avoid party red and blue. Overpass descends from US highway signs. */
+@font-face {
+  font-family: Overpass;
+  src: url("../vendor/overpass-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --water: #d5e6e8;
+  --sheet: #ffffff;
+  --ink: #23313a;
+  --ink-soft: #51626b;
+  --line: #a9bcc1;
+  --mark: #7a1f4b;
+  --t0: #f2da85;
+  --t1: #b7d3a0;
+  --t2: #eab9a6;
+  --t3: #c9bddd;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; height: 100dvh; display: flex; flex-direction: column;
+  font: 400 1rem/1.45 Overpass, sans-serif; color: var(--ink); background: var(--water);
+}
+h1 { font-size: 1.6rem; font-weight: 800; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; font-weight: 800; line-height: 1.15; margin: 0 0 0.75rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 0.25rem; }
+h2:focus { outline: none; }
+p { margin: 0 0 0.9rem; }
+a { color: var(--mark); }
+label { font-weight: 600; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+
+input, select, textarea, button { font: inherit; color: inherit; }
+input:not([type="checkbox"]), select, textarea {
+  border: 1px solid var(--ink-soft); border-radius: 3px; background: var(--sheet); padding: 0.45rem 0.6rem;
+}
+button { border: 1px solid var(--ink); border-radius: 3px; background: var(--sheet); padding: 0.45rem 0.8rem; cursor: pointer; }
+button:hover { background: #eef4f5; }
+button[type="submit"] { background: var(--mark); border-color: var(--mark); color: #fff; font-weight: 700; }
+button[type="submit"]:hover { background: #5f1539; }
+button.plain { border: 0; background: none; padding: 0.5rem 0; color: var(--mark); text-decoration: underline; }
+
+header { background: var(--sheet); border-bottom: 1px solid var(--line); padding: 1rem 1.5rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-top: 0.75rem; }
+.controls label { margin-right: 0.35rem; }
+.error { color: #a11212; font-weight: 600; margin: 0.5rem 0; max-width: 46rem; }
+.error:empty { display: none; }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 25rem; }
+.map-area { position: relative; min-height: 0; overflow: hidden; }
+#map { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#map:active { cursor: grabbing; }
+.zoom { position: absolute; right: 1.5rem; bottom: 1.5rem; display: flex; gap: 0.4rem; }
+#panel { background: var(--sheet); border-left: 1px solid var(--line); padding: 1.5rem; overflow-y: auto; }
+
+.districts path { stroke: #5d6f78; stroke-width: 0.5; vector-effect: non-scaling-stroke; cursor: pointer; }
+.tint-0 { fill: var(--t0); } .tint-1 { fill: var(--t1); } .tint-2 { fill: var(--t2); } .tint-3 { fill: var(--t3); }
+.districts path:hover { filter: brightness(0.92); }
+.districts .dim { opacity: 0.45; }
+.districts .chosen { fill: var(--mark); }
+.state-lines { fill: none; stroke: var(--ink); stroke-width: 0.9; vector-effect: non-scaling-stroke; pointer-events: none; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+.labels text { fill: var(--ink); font-weight: 700; text-anchor: middle; pointer-events: none; }
+.labels .on-chosen { fill: #fff; }
+
+.district-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.district-list button { width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0.65rem 0.25rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+legend { padding: 0; margin-bottom: 0.5rem; }
+.person { display: flex; align-items: center; gap: 0.85rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+.person input { width: 1.3rem; height: 1.3rem; accent-color: var(--mark); flex: none; }
+.person img { display: block; object-fit: cover; background: var(--water); }
+.facts { display: flex; flex-direction: column; min-width: 0; }
+.facts a { width: fit-content; }
+.hint { color: var(--ink-soft); font-size: 0.93rem; margin: 0.1rem 0 0.4rem; }
+.note { background: #fbf2cf; padding: 0.7rem 0.85rem; }
+#email, #body { width: 100%; }
+#panel form > button { margin-top: 0.75rem; }
+.send-list { list-style: none; margin: 0; padding: 0; }
+.send-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.status { font-weight: 600; margin: 0.75rem 0; }
+.status:empty { display: none; }
+
+@media (max-width: 52rem) {
+  body { height: auto; min-height: 100dvh; }
+  header { padding: 1rem; }
+  main { display: block; }
+  .map-area { height: 62vw; min-height: 15rem; }
+  .zoom { right: 0.75rem; bottom: 0.75rem; }
+  #panel { border-left: 0; border-top: 1px solid var(--line); padding: 1.25rem 1rem; }
+}

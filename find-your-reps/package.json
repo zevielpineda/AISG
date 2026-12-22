@@ -1,0 +1,7 @@
+{
+  "name": "find-your-reps",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find your congressional district and write to your representatives about AI",
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

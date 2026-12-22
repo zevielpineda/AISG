@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your representatives</title>
+<meta name="description" content="Find your congressional district by ZIP code or on the map, see who represents you, and write to them about AI.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Who represents you in Congress?</h1>
+  <div class="controls">
+    <form id="zip-form" novalidate>
+      <label for="zip">ZIP code</label>
+      <input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" size="7" aria-describedby="zip-error">
+      <button type="submit">Find my district</button>
+    </form>
+    <div>
+      <label for="state">or pick a state</label>
+      <select id="state"><option value="">Whole country</option></select>
+    </div>
+    <div id="congress-picker" hidden>
+      <label for="congress">Map</label>
+      <select id="congress">
+        <option value="119">Current districts</option>
+        <option value="120">New districts from January 3, 2027</option>
+      </select>
+    </div>
+  </div>
+  <p id="zip-error" class="error" role="alert"></p>
+</header>
+<main>
+  <div class="map-area">
+    <svg id="map" role="img" aria-label="Map of US congressional districts. The ZIP code box and state list above do the same job."></svg>
+    <div class="zoom">
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="reset">Whole country</button>
+    </div>
+  </div>
+  <section id="panel" aria-label="Your district"></section>
+</main>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="data/districts-119.js"></script>
+<script src="data/districts-120.js"></script>
+<script src="data/zips.js"></script>
+<script src="data/members.js"></script>
+<script src="js/letter-template.js"></script>
+<script src="js/lookup.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
